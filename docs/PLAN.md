@@ -15,7 +15,6 @@ Ninguna fuente se da por soportada solo porque exista una URL publica.
 | **Implementado** | Consulta real, validada y contrato documentado |
 | **Parcial** | Se obtiene parte del dato; el resto viene en imagen o falta exponerlo |
 | **Por validar** | Falta inspeccionar si existe consulta publica por placa |
-| **Requiere datos adicionales** | La fuente pide documento, provincia u otro dato |
 
 ## Fuentes actuales
 
@@ -45,7 +44,6 @@ Ninguna fuente se da por soportada solo porque exista una URL publica.
 | Fuente | Dato objetivo | Estado | Proximo paso |
 |---|---|---|---|
 | SBS | Comprobar si tiene consulta publica por placa o unicamente por aseguradora | **Por validar** | Confirmar si la busqueda es por placa o solo por aseguradora. Si es por aseguradora, evaluar si aporta algo sobre lo que ya da SOAT. |
-| SUNAT | Consulta vehicular / tributaria | **Requiere datos adicionales** | Verificar que se necesita numero de documento u otros datos. Sin ese dato no se incorpora a la consulta por placa. |
 | AAP | Confirmar si su consulta esta disponible por placa | **Por validar** | Comprobar si existe busqueda por placa y si los datos difieren de APESEG. Evitar duplicar SOAT sin ganancia. |
 | INFOGAS / FISE | Confirmar si la instalacion GNV/GLP se consulta por placa | **Por validar** | Verificar si hay consulta por placa o solo listados de talleres autorizados. Nota: el portal MTC ya muestra un listado de talleres de conversion GNV/GLP, pero no por placa. |
 | SAT Lima (capturas) | Orden de captura por placa | **Parcial** | La app ObdScanner ya la usa via ApisTED solo con la placa. Conector stealth con OCR local; validado el caso sin orden de captura. Falta ver un caso con orden. Ver [SAT.md](SAT.md). |
@@ -65,7 +63,6 @@ Prioridad fijada por lo que necesita la app ObdScanner
 4. **Papeletas SAT Lima**: no la usa la app hoy, pero cubre un hueco para autos de Lima.
 5. **Historial SUNARP**: lento y complejo; puede seguir en ApisTED.
 6. **AAP, SBS, INFOGAS / FISE**: solo si aportan algo distinto a lo ya cubierto.
-7. **SUNAT**: queda condicionado a obtener el documento del usuario.
 
 ## Reglas para cualquier fuente nueva
 

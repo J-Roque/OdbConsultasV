@@ -59,7 +59,6 @@ datos ni abrir ventanas.
 | SAT Lima (papeletas) | Papeletas por placa | Por validar |
 | Callao | Papeletas por placa | Parcial: consulta desatendida validada sin papeletas |
 | SUNARP historial | Transferencias y gravamenes | Por validar |
-| SUNAT | Consulta tributaria | Requiere numero de documento |
 
 Inventario completo, orden sugerido y reglas para agregar fuentes:
 [PLAN.md](docs/PLAN.md). Que necesita la app ObdScanner y que falta para
