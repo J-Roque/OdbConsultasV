@@ -53,7 +53,8 @@ git push -u origin feature/conector-atu
 ```powershell
 git switch develop; git pull
 git switch -c release/0.2.0
-# actualizar version en pyproject.toml y src/obd_consultas/api/app.py, mover "Sin publicar" en CHANGELOG.md
+# actualizar la version en pyproject.toml (project.version) y en src/obd_consultas/api/app.py (FastAPI(version=...));
+# luego `uv lock` para que uv.lock refleje la version; mover "Sin publicar" en CHANGELOG.md
 git push -u origin release/0.2.0
 # PR release/0.2.0 -> main; tras el merge:
 git switch main; git pull

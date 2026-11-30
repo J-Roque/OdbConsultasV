@@ -42,6 +42,11 @@ infrastructure/extraction.py        Reglas reutilizables (Field, extract_rows, t
 infrastructure/soat_stealth.py      SOAT desatendido: conduce el formulario real y lee API o DOM
 infrastructure/sunarp_stealth.py    SUNARP desatendido: formulario Angular, API o tarjeta visible
 infrastructure/mtc_stealth.py       MTC desatendido: sesion HTTP, captcha con OCR local
+infrastructure/sutran_stealth.py    SUTRAN (parcial): navegador sigiloso
+infrastructure/atu_stealth.py       ATU (parcial): navegador sigiloso
+infrastructure/sat_stealth.py       SAT Lima (parcial): sesion HTTP, captcha con OCR local (ddddocr)
+infrastructure/callao_stealth.py    Callao (parcial): sesion HTTP, captcha con OCR local (ddddocr)
+infrastructure/connector_common.py  Compartido: timeout, JSON seguro, sello de captura, errores de sesion
 ```
 
 La API HTTP (`api/app.py`) solo abre navegadores a traves de los trabajos
@@ -150,5 +155,6 @@ publicar un conector sin haber visto el formulario y el resultado reales.
   `unavailable` con una instruccion concreta.
 - El modo sigiloso consume mas memoria y tiempo que el HTTP directo. Usar HTTP
   cuando el portal no exige JavaScript.
-- SUNARP entrega la tarjeta TIVE como imagen, no como campos JSON. El conector no
-  hace OCR: expone la imagen oficial y valida que la placa de las sedes coincida.
+- SUNARP entrega la tarjeta TIVE como imagen, no como campos JSON. El conector
+  expone la imagen oficial, valida que la placa de las sedes coincida y lee los
+  campos con RapidOCR local (`sunarp_ocr.py`) en `data.vehiculo`, con su confianza.

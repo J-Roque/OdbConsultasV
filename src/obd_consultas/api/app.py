@@ -63,7 +63,8 @@ class QueryResponse(BaseModel):
     data: dict[str, Any] = Field(
         description=(
             "Depende de `source` y `status`: en `success`/`not_found` sigue el contrato "
-            "de la fuente (SoatData, SunarpData, SunarpNotFound, MtcData, SutranData); "
+            "de la fuente (SoatData, SunarpData, SunarpNotFound, MtcData, SutranData, "
+            "SatData, AtuData, CallaoData); "
             "en los demas estados viene vacio."
         ),
         json_schema_extra=_DATA_SCHEMA,

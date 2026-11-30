@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
+### Corregido
+- Documentacion de arquitectura: las siete fuentes (3 implementadas, 4 parciales) en el texto y el diagrama.
+- Documentacion de la API: `source` admite las siete fuentes y la tabla de `data` incluye SUTRAN, SAT, ATU y Callao.
+- Documentacion de Scrapling y arquitectura: se listan los conectores de SUTRAN, SAT, ATU y Callao y se corrige que SUNARP "no hace OCR" (usa RapidOCR).
+- Documentacion de MTC: valores reales de `capture.method` (`stealth_ocr` con `attempts`, `browser_api`, `browser_dom`).
+- README: estado del SAT Lima, estructura de archivos y ejemplos de CLI de las fuentes parciales.
+- SECURITY y CONTRIBUTING: excepcion `OBD_DEBUG_DIR`, limpieza completa de `.cache/` y pasos de version.
+- `.env.example`: se agrega `OBD_PROXY_ROTATION` y `OBD_DEBUG_DIR` menciona tambien al Callao.
+- Descripcion del campo `data` en OpenAPI: incluye SatData, AtuData y CallaoData.
+
 ## [0.3.0] - 2026-11-23
 
 ### Agregado

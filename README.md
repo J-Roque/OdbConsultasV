@@ -55,7 +55,8 @@ datos ni abrir ventanas.
 | SBS | Consulta publica por placa o aseguradora | Por validar |
 | AAP | Consulta por placa | Por validar |
 | INFOGAS / FISE | Instalacion GNV/GLP por placa | Por validar |
-| SAT Lima | Orden de captura y papeletas por placa | Por validar (capturas: prioridad 1) |
+| SAT Lima (orden de captura) | Orden de captura por placa | Parcial: consulta desatendida validada sin orden |
+| SAT Lima (papeletas) | Papeletas por placa | Por validar |
 | Callao | Papeletas por placa | Parcial: consulta desatendida validada sin papeletas |
 | SUNARP historial | Transferencias y gravamenes | Por validar |
 | SUNAT | Consulta tributaria | Requiere numero de documento |
@@ -95,7 +96,17 @@ Entrega hasta tres registros de revision tecnica, con estado vigente, fechas ISO
 y empresa certificadora. Si el OCR falla tras cinco intentos, devuelve
 `requires_interaction` y queda el respaldo `--interactive`. Ver [MTC.md](docs/MTC.md).
 
-El modo asistido sigue disponible como respaldo:
+Fuentes parciales (validadas solo sin resultados; sus campos con registros son
+provisionales), todas con `--stealth`:
+
+```powershell
+uv run obd-consultas query sutran TU_PLACA --stealth --timeout 180
+uv run obd-consultas query sat TU_PLACA --stealth --timeout 180
+uv run obd-consultas query atu TU_PLACA --stealth --timeout 180
+uv run obd-consultas query callao TU_PLACA --stealth --timeout 180
+```
+
+El modo asistido sigue disponible como respaldo (solo `soat` y `mtc`):
 
 ```powershell
 uv run obd-consultas query soat TU_PLACA --interactive --timeout 300
@@ -131,6 +142,10 @@ uv run obd-consultas query soat ABC123
 uv run obd-consultas query soat ABC123 --stealth
 uv run obd-consultas query sunarp ABC123 --stealth
 uv run obd-consultas query mtc ABC123 --stealth
+uv run obd-consultas query sutran ABC123 --stealth
+uv run obd-consultas query sat ABC123 --stealth
+uv run obd-consultas query atu ABC123 --stealth
+uv run obd-consultas query callao ABC123 --stealth
 ```
 
 El comando `query` devuelve JSON y sale con codigo 1 cuando el resultado no es
@@ -205,7 +220,9 @@ src/obd_consultas/
   providers/soat.py        Parser y conector SOAT
   providers/sunarp.py      Parser y conector SUNARP
   providers/mtc.py         Parser y conector MTC
-  providers/sutran.py      Parser experimental de SUTRAN
+  providers/soat_dom.py    Adaptador de la captura DOM visible de APESEG (SOAT)
+  providers/sutran.py      Parser de la respuesta de la API de SUTRAN (parcial)
+  providers/sat.py         Parser de la pagina de orden de captura del SAT Lima
   providers/atu.py         Parser de la pasarela de infracciones ATU
   providers/callao.py      Parser del portal de papeletas del Callao
   infrastructure/soat_browser.py  Consulta asistida con Playwright
@@ -216,7 +233,9 @@ src/obd_consultas/
   infrastructure/mtc_stealth.py  Consulta desatendida de MTC con OCR local
   infrastructure/sutran_stealth.py  Consulta desatendida de SUTRAN
   infrastructure/atu_stealth.py  Consulta desatendida de la ATU (lee la pagina)
+  infrastructure/sat_stealth.py  Consulta desatendida del SAT Lima con OCR local
   infrastructure/callao_stealth.py  Consulta desatendida del Callao con OCR local
+  infrastructure/connector_common.py  Piezas compartidas por los conectores (timeout, sello de captura, errores)
   infrastructure/scrapling_engine.py  Sesiones sigilosas, HTTP, proxies y parser
   infrastructure/extraction.py  Reglas de extraccion y Markdown
   providers/pending.py     Respuesta explicita para conectores pendientes
