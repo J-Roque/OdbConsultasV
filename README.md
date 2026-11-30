@@ -60,7 +60,6 @@ datos ni abrir ventanas.
 | Callao | Papeletas por placa | Parcial: consulta desatendida validada sin papeletas |
 | SUNARP historial | Transferencias y gravamenes | Por validar |
 | SUNAT | Consulta tributaria | Requiere numero de documento |
-| PNP / DIROVE | Datos policiales | **Excluido**: datos sensibles y acceso restringido |
 
 Inventario completo, orden sugerido y reglas para agregar fuentes:
 [PLAN.md](docs/PLAN.md). Que necesita la app ObdScanner y que falta para

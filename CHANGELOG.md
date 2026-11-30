@@ -14,6 +14,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - SECURITY y CONTRIBUTING: excepcion `OBD_DEBUG_DIR`, limpieza completa de `.cache/` y pasos de version.
 - `.env.example`: se agrega `OBD_PROXY_ROTATION` y `OBD_DEBUG_DIR` menciona tambien al Callao.
 - Descripcion del campo `data` en OpenAPI: incluye SatData, AtuData y CallaoData.
+- README y PLAN: se retira PNP / DIROVE (no se va a implementar) y el estado "Excluido".
 
 ## [0.3.0] - 2026-11-23
 

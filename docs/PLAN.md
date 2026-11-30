@@ -16,7 +16,6 @@ Ninguna fuente se da por soportada solo porque exista una URL publica.
 | **Parcial** | Se obtiene parte del dato; el resto viene en imagen o falta exponerlo |
 | **Por validar** | Falta inspeccionar si existe consulta publica por placa |
 | **Requiere datos adicionales** | La fuente pide documento, provincia u otro dato |
-| **Excluido** | No se incorpora por riesgo de datos sensibles o acceso restringido |
 
 ## Fuentes actuales
 
@@ -53,12 +52,6 @@ Ninguna fuente se da por soportada solo porque exista una URL publica.
 | SAT Lima (papeletas) | Papeletas por placa | **Por validar** | La app no la consulta hoy. Confirmar si la busqueda por placa es publica y que pide ademas de la placa. |
 | SUNARP historial | Transferencias y gravamenes | **Por validar** | La app la usa via ApisTED como consulta opcional. Confirmar si existe consulta publica o si es un servicio pagado de SUNARP. |
 
-## Fuente exclusion
-
-| Fuente | Motivo |
-|---|---|
-| PNP / DIROVE | **Excluido** para una app publica. Puede implicar datos sensibles de personas y vehiculos, ademas de restricciones de acceso. No se integra. |
-
 ## Orden sugerido
 
 Prioridad fijada por lo que necesita la app ObdScanner
@@ -73,7 +66,6 @@ Prioridad fijada por lo que necesita la app ObdScanner
 5. **Historial SUNARP**: lento y complejo; puede seguir en ApisTED.
 6. **AAP, SBS, INFOGAS / FISE**: solo si aportan algo distinto a lo ya cubierto.
 7. **SUNAT**: queda condicionado a obtener el documento del usuario.
-8. **PNP / DIROVE**: no se trabaja.
 
 ## Reglas para cualquier fuente nueva
 
