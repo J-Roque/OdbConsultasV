@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="OBD Consultas: una placa, siete portales públicos del Perú, una sola API">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f17"/><stop offset="1" stop-color="#121a29"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.22"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+<clipPath id="card"><rect width="1200" height="360" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#card)"><rect width="1200" height="360" fill="url(#bg)"/><rect width="1200" height="360" fill="url(#grid)"/><ellipse cx="660" cy="180" rx="300" ry="220" fill="url(#glow)"/></g>
+<g font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<rect x="56" y="70" width="28" height="3" rx="1.5" fill="#e0273a"/>
+<text x="96" y="76" font-family="'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="13" letter-spacing="3" fill="#8b98ad">CONSULTA VEHICULAR · PERÚ</text>
+<text x="54" y="150" font-size="54" font-weight="700" letter-spacing="-1.5" fill="#f5f7fb">OBD Consultas</text>
+<text x="56" y="192" font-size="19" fill="#a8b3c7">Una placa, siete portales públicos,</text>
+<text x="56" y="219" font-size="19" fill="#a8b3c7">una sola respuesta JSON.</text>
+<rect x="56" y="262" width="78" height="28" rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="95.0" y="281" text-anchor="middle" font-family="'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12" fill="#c3cde0">Python</text>
+<rect x="144" y="262" width="84" height="28" rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="186.0" y="281" text-anchor="middle" font-family="'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12" fill="#c3cde0">FastAPI</text>
+<rect x="238" y="262" width="98" height="28" rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="287.0" y="281" text-anchor="middle" font-family="'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="12" fill="#c3cde0">OCR local</text>
+<path d="M632 180H668" stroke="#4b8df8" stroke-width="1.5" fill="none"/>
+<path d="M788 180C840 180 836 48 890 48" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+<path d="M788 180C840 180 836 92 890 92" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+<path d="M788 180C840 180 836 136 890 136" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+<path d="M788 180C840 180 836 180 890 180" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+<path d="M788 180C840 180 836 224 890 224" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+<path d="M788 180C840 180 836 268 890 268" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+<path d="M788 180C840 180 836 312 890 312" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+<g transform="translate(450 133)"><rect width="182" height="94" rx="10" fill="#f6f7f9"/><rect x="5" y="5" width="172" height="84" rx="7" fill="none" stroke="#111827" stroke-width="2"/>
+<text x="91" y="28" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="6" fill="#111827">PERÚ</text>
+<text x="91" y="72" text-anchor="middle" font-size="36" font-weight="800" letter-spacing="1" fill="#111827">ABC-123</text></g>
+<rect x="668" y="150" width="120" height="60" rx="12" fill="#14203a" stroke="#4b8df8" stroke-width="1.5"/>
+<text x="728" y="176" text-anchor="middle" font-family="'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="15" font-weight="700" fill="#e6edfb">API</text>
+<text x="728" y="196" text-anchor="middle" font-family="'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace" font-size="11" fill="#8fb4f5">/v1/queries</text>
+<circle cx="632" cy="180" r="3.5" fill="#4b8df8"/>
+<circle cx="668" cy="180" r="3.5" fill="#4b8df8"/>
+<circle cx="788" cy="180" r="3.5" fill="#4b8df8"/>
+<rect x="890" y="31" width="262" height="34" rx="8" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+<circle cx="906" cy="48" r="3.5" fill="#34d399"/>
+<text x="920" y="52.5" font-size="13" font-weight="700" fill="#eef2f9">SOAT</text>
+<text x="1138" y="52" text-anchor="end" font-size="12" fill="#8b98ad">vigencia</text>
+<rect x="890" y="75" width="262" height="34" rx="8" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+<circle cx="906" cy="92" r="3.5" fill="#34d399"/>
+<text x="920" y="96.5" font-size="13" font-weight="700" fill="#eef2f9">SUNARP</text>
+<text x="1138" y="96" text-anchor="end" font-size="12" fill="#8b98ad">propiedad y robo</text>
+<rect x="890" y="119" width="262" height="34" rx="8" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+<circle cx="906" cy="136" r="3.5" fill="#34d399"/>
+<text x="920" y="140.5" font-size="13" font-weight="700" fill="#eef2f9">MTC</text>
+<text x="1138" y="140" text-anchor="end" font-size="12" fill="#8b98ad">revisión técnica</text>
+<rect x="890" y="163" width="262" height="34" rx="8" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+<circle cx="906" cy="180" r="3.5" fill="#fbbf24"/>
+<text x="920" y="184.5" font-size="13" font-weight="700" fill="#eef2f9">SUTRAN</text>
+<text x="1138" y="184" text-anchor="end" font-size="12" fill="#8b98ad">infracciones</text>
+<rect x="890" y="207" width="262" height="34" rx="8" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+<circle cx="906" cy="224" r="3.5" fill="#fbbf24"/>
+<text x="920" y="228.5" font-size="13" font-weight="700" fill="#eef2f9">SAT Lima</text>
+<text x="1138" y="228" text-anchor="end" font-size="12" fill="#8b98ad">orden de captura</text>
+<rect x="890" y="251" width="262" height="34" rx="8" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+<circle cx="906" cy="268" r="3.5" fill="#fbbf24"/>
+<text x="920" y="272.5" font-size="13" font-weight="700" fill="#eef2f9">ATU</text>
+<text x="1138" y="272" text-anchor="end" font-size="12" fill="#8b98ad">transporte</text>
+<rect x="890" y="295" width="262" height="34" rx="8" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09"/>
+<circle cx="906" cy="312" r="3.5" fill="#fbbf24"/>
+<text x="920" y="316.5" font-size="13" font-weight="700" fill="#eef2f9">CALLAO</text>
+<text x="1138" y="316" text-anchor="end" font-size="12" fill="#8b98ad">papeletas</text>
+<circle cx="60" cy="318" r="3.5" fill="#34d399"/><text x="72" y="322" font-size="12" fill="#8b98ad">Implementado</text>
+<circle cx="190" cy="318" r="3.5" fill="#fbbf24"/><text x="202" y="322" font-size="12" fill="#8b98ad">Parcial</text>
+</g></svg>

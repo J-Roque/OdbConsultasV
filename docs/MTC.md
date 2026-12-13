@@ -69,7 +69,11 @@ limitados y sin guardar imagenes ni cookies. No lo uses para consultas masivas.
 | `encontrado` | La fuente devolvio registros |
 | `vigente` | Registro con `ESTADO = VIGENTE`, o `null` |
 | `registros` | Lista con ultimo, penultimo y antepenultimo documento |
-| `capture` | `method` (`browser_api` o `browser_dom`) y `captured_at` |
+| `capture` | `method`, `captured_at` y, en desatendido, `attempts` (ver abajo) |
+
+Valores de `capture.method`: `stealth_ocr` en el modo desatendido (con `attempts`,
+el numero de intentos de captcha que hicieron falta) y `browser_api` o
+`browser_dom` en el modo asistido (sin `attempts`).
 
 Cada registro contiene `posicion`, `etiqueta` (`ULTIMO`, `PENULTIMO`,
 `ANTEPENULTIMO`), `empresa`, `direccion`, `placa`, `numero_certificado`,

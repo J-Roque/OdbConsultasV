@@ -63,7 +63,8 @@ class QueryResponse(BaseModel):
     data: dict[str, Any] = Field(
         description=(
             "Depende de `source` y `status`: en `success`/`not_found` sigue el contrato "
-            "de la fuente (SoatData, SunarpData, SunarpNotFound, MtcData, SutranData); "
+            "de la fuente (SoatData, SunarpData, SunarpNotFound, MtcData, SutranData, "
+            "SatData, AtuData, CallaoData); "
             "en los demas estados viene vacio."
         ),
         json_schema_extra=_DATA_SCHEMA,
@@ -198,7 +199,7 @@ def create_app(
     docs = config.enable_docs
     app = FastAPI(
         title="OBD Consultas",
-        version="0.3.0",
+        version="0.3.1",
         docs_url="/docs" if docs else None,
         redoc_url="/redoc" if docs else None,
         openapi_url="/openapi.json" if docs else None,
