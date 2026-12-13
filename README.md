@@ -10,7 +10,7 @@ y devuelve una respuesta JSON tipada, desde la consola o por HTTP.
 [![CI](https://github.com/J-Roque/OdbConsultasV/actions/workflows/ci.yml/badge.svg)](https://github.com/J-Roque/OdbConsultasV/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
-![Versión 0.3.0](https://img.shields.io/badge/versi%C3%B3n-0.3.0-blue)
+![Versión 0.3.1](https://img.shields.io/badge/versi%C3%B3n-0.3.1-blue)
 
 [Qué consulta](#qué-consulta) · [Empezar](#empezar) · [API](#api-local) · [Cómo funciona](#cómo-funciona) · [Documentación](#documentación)
 
