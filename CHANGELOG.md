@@ -5,6 +5,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
+## [0.3.1] - 2026-12-13
+
+### Cambiado
+- README rediseñado: portada con banner, tabla de las siete fuentes, guía de inicio, ejemplo de respuesta de la API y diagrama de funcionamiento.
+
 ### Corregido
 - Documentacion de arquitectura: las siete fuentes (3 implementadas, 4 parciales) en el texto y el diagrama.
 - Documentacion de la API: `source` admite las siete fuentes y la tabla de `data` incluye SUTRAN, SAT, ATU y Callao.
