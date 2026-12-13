@@ -61,10 +61,13 @@ En la APK, no escribas el token en el codigo fuente: guardalo con
 }
 ```
 
-`source` admite `soat`, `sunarp` o `mtc`. `timeout` va de 10 a 600 segundos.
-`sutran` acepta el cuerpo pero es experimental: su portal exige un token de
-Turnstile que hoy no se obtiene de forma desatendida, por lo que devuelve
-`requires_interaction`. Ver [SUTRAN.md](SUTRAN.md).
+`source` admite `soat`, `sunarp`, `mtc`, `sutran`, `sat`, `atu` o `callao`.
+`timeout` va de 10 a 600 segundos. Las fuentes `sutran`, `sat`, `atu` y `callao`
+son parciales (`implemented=false` en `/v1/sources`): se validaron solo sin
+resultados y sus campos con registros son provisionales. `sutran` ademas
+depende de un token de Turnstile que puede no obtenerse de forma desatendida;
+en ese caso devuelve `requires_interaction`. Ver [SUTRAN.md](SUTRAN.md),
+[SAT.md](SAT.md), [ATU.md](ATU.md) y [CALLAO.md](CALLAO.md).
 El caso de MTC se resuelve con OCR local; el campo `browser` no aplica.
 `/v1/queries/assisted` permite `soat` o `mtc` y abre el navegador visible:
 
@@ -121,7 +124,10 @@ demas estados llega vacio (`{}`).
 | `soat` | `SoatData` | `SoatData` (`encontrado=false`, `certificados=[]`) |
 | `sunarp` | `SunarpData` | `SunarpNotFound` (`{"encontrado": false}`) |
 | `mtc` | `MtcData` | `MtcData` (`registros=[]`) |
-| `sutran` | `SutranData` (experimental) | `SutranData` |
+| `sutran` | `SutranData` (parcial) | `SutranData` |
+| `sat` | `SatData` (parcial) | `SatData` (`tiene_orden_captura=false`, `ordenes=[]`) |
+| `atu` | `AtuData` (parcial) | `AtuData` (`tiene_infracciones=false`, `infracciones=[]`) |
+| `callao` | `CallaoData` (parcial) | `CallaoData` (`tiene_papeletas=false`, `papeletas=[]`) |
 
 Reglas: fechas `AAAA-MM-DD`; `null` significa que la fuente no informo el dato;
 `capture.method` indica como se obtuvo. En SUNARP, `vehiculo` trae los campos de

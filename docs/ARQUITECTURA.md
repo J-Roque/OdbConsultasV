@@ -17,9 +17,17 @@ flowchart TD
     Contrato --> SOAT[Conector SOAT - sigiloso o asistido]
     Contrato --> SUNARP[Conector SUNARP - sigiloso]
     Contrato --> MTC[Conector MTC - OCR local / asistido]
+    Contrato --> SUTRAN[Conector SUTRAN - sigiloso, parcial]
+    Contrato --> SAT[Conector SAT Lima - HTTP + OCR, parcial]
+    Contrato --> ATU[Conector ATU - sigiloso, parcial]
+    Contrato --> CALLAO[Conector Callao - HTTP + OCR, parcial]
     SOAT --> Web[Portales de origen]
     SUNARP --> Web
     MTC --> Web
+    SUTRAN --> Web
+    SAT --> Web
+    ATU --> Web
+    CALLAO --> Web
     CLI --> Sigiloso[Sesion sigilosa Scrapling]
     Sigiloso --> Web
     CLI --> Extract[extract: HTTP o sigiloso]
@@ -77,11 +85,14 @@ Respuesta de `/v1/queries` para MTC (contrato basico, sin consultar):
 La fecha del ejemplo es ilustrativa. La respuesta real usa la hora UTC de la consulta.
 El esquema de `data` para SOAT esta documentado en [SOAT.md](SOAT.md) y el de SUNARP
 en [SUNARP.md](SUNARP.md) y el de MTC en [MTC.md](MTC.md). Los tres son estables
-para consumir desde la app local.
+para consumir desde la app local. Los de SUTRAN, SAT, ATU y Callao
+([SUTRAN.md](SUTRAN.md), [SAT.md](SAT.md), [ATU.md](ATU.md), [CALLAO.md](CALLAO.md))
+son provisionales.
 
 SUNARP no devuelve los datos del vehiculo como campos JSON: entrega una imagen PNG
-de la tarjeta TIVE. El conector la valida y la expone en `data.tarjeta`; no se hace
-OCR ni se inventan campos. La imagen puede contener datos del propietario.
+de la tarjeta TIVE. El conector la valida y la expone en `data.tarjeta`, y lee los
+campos con RapidOCR local en `data.vehiculo` (con su confianza); no se inventan
+campos. La imagen puede contener datos del propietario.
 
 | Estado | Significado |
 |---|---|
@@ -107,7 +118,7 @@ y navegador. No persiste cookies, HTML ni respuestas.
 Scrapling es el motor de scraping y se usa como dependencia (BSD-3-Clause); no se
 copia su codigo. `infrastructure/scrapling_engine.py` concentra su API:
 
-- `StealthySession` para portales con JavaScript o Cloudflare (SOAT).
+- `StealthySession` para portales con JavaScript o Cloudflare (SOAT, SUNARP, SUTRAN, ATU).
 - `Fetcher` para HTTP rapido con huella TLS de Chrome, cuando no hace falta navegador.
 - `parse_html` para CSS/XPath, pseudoelementos y selectores adaptativos.
 - Proxies, reintentos y perfil de navegador opcionales.
@@ -148,7 +159,12 @@ El inventario de fuentes objetivo, sus estados y el orden sugerido estan en
 7. Probar con una placa autorizada, documentar en `docs/<FUENTE>.md` y marcar
    `implemented=True` solo cuando el conector consulte realmente la fuente.
 
-Las tres fuentes estan implementadas y pueden ejecutarse de forma desatendida.
+Hay siete fuentes. Tres estan implementadas (SOAT, SUNARP y MTC) y pueden
+ejecutarse de forma desatendida. Cuatro son parciales (`implemented=False`):
+SUTRAN, SAT Lima, ATU y Callao tienen conector desatendido, pero solo se
+validaron sin resultados; las columnas con registros reales son provisionales.
+El modo asistido existe solo para SOAT y MTC; el modo basico (sin navegador) de
+SUTRAN, SAT, ATU y Callao devuelve `requires_interaction`.
 MTC usa OCR local (`ddddocr`) sobre el captcha de imagen, con reintentos
 limitados y modo asistido como respaldo. La consulta basica de SUNARP no se asume
 equivalente a un historial registral completo ni se promete el mismo contenido

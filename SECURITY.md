@@ -47,11 +47,16 @@ Las fuentes devuelven datos de personas (nombre del propietario en la TIVE,
 placas, certificados). Reglas:
 
 - **No persistir resultados.** La API guarda trabajos solo en memoria (max. 100) y
-  se pierden al reiniciar. La CLI imprime en consola.
+  se pierden al reiniciar. La CLI imprime en consola. **Excepcion opcional y
+  explicita**: si defines `OBD_DEBUG_DIR`, los conectores del SAT y del Callao
+  guardan ahi el HTML crudo de la respuesta final de cada consulta (para ajustar
+  el parser). El nombre del archivo y el contenido pueden incluir la placa: apunta a una carpeta no versionada (`artifacts/`) y borrala
+  al terminar. Sin la variable no se guarda nada.
 - **Tests y fixtures solo con datos sinteticos.** Nunca placas ni nombres reales.
 - **`.cache/` y `artifacts/` son locales**: pueden tener cookies, capturas de la
   tarjeta TIVE y respuestas reales. No se versionan; borralos cuando termines una
-  investigacion (`Remove-Item -Recurse .cache\*.json, .cache\*.png, .cache\*.pkl`).
+  investigacion: borra el contenido de `.cache/` (todos los tipos de archivo, no solo
+  `.json`, `.png` o `.pkl`), por ejemplo `Remove-Item -Recurse -Force .cache\*`.
 - No pegar respuestas reales en issues, PRs ni documentacion; anonimizar antes.
 - La APK debe pedir consentimiento antes de guardar una tarjeta en el dispositivo.
 
